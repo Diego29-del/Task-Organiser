@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Organiser | Koala Living</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #f5f0e8;
+            background-image: 
+                radial-gradient(ellipse at 20% 50%, rgba(139, 119, 90, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 119, 90, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(139, 119, 90, 0.06) 0%, transparent 50%),
+                linear-gradient(180deg, #f5f0e8 0%, #ede4d3 30%, #e8dcc8 60%, #f0e8d5 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Koala Living watermark logo */
+        .koala-watermark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.04;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-weight: 700;
+        }
+
+        .watermark-main {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 8rem;
+            letter-spacing: 15px;
+            color: #3d3226;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .watermark-secondary {
+            top: 58%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 3rem;
+            letter-spacing: 20px;
+            color: #8b775a;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .watermark-icon {
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 6rem;
+            color: #6d5d45;
+            white-space: nowrap;
+        }
+
+        /* Koala silhouette shapes */
+        .bg-koala-shape {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.025;
+        }
+
+        .koala-shape-1 {
+            top: 10%;
+            right: 5%;
+            width: 280px;
+            height: 300px;
+            background: 
+                /* Ears */
+                radial-gradient(circle at 25% 15%, #8b775a 0%, transparent 35%),
+                radial-gradient(circle at 75% 15%, #8b775a 0%, transparent 35%),
+                /* Head */
+                radial-gradient(ellipse at 50% 45%, #6d5d45 0%, transparent 55%),
+                /* Nose */
+                radial-gradient(ellipse at 50% 55%, #5a4d38 0%, transparent 25%);
+            border-radius: 50%;
+            transform: rotate(-8deg);
+        }
+
+        .koala-shape-2 {
+            bottom: 8%;
+            left: 3%;
+            width: 240px;
+            height: 260px;
+            background: 
+                radial-gradient(circle at 25% 15%, #8b775a 0%, transparent 35%),
+                radial-gradient(circle at 75% 15%, #8b775a 0%, transparent 35%),
+                radial-gradient(ellipse at 50% 45%, #6d5d45 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 55%, #5a4d38 0%, transparent 25%);
+            border-radius: 50%;
+            transform: rotate(5deg) scaleX(-1);
+        }
+
+        /* Decorative eucalyptus branches */
+        .eucalyptus-branch {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.035;
+        }
+
+        .eucalyptus-1 {
+            top: -50px;
+            left: -30px;
+            width: 320px;
+            height: 480px;
+            background:
+                radial-gradient(ellipse at 30% 20%, #6b8e23 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 40%, #556b2f 0%, transparent 45%),
+                radial-gradient(ellipse at 25% 60%, #6b8e23 0%, transparent 55%),
+                radial-gradient(ellipse at 55% 70%, #556b2f 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 50%, #8fbc8f 0%, transparent 60%);
+            border-radius: 40% 60% 50% 50%;
+            transform: rotate(-20deg);
+        }
+
+        .eucalyptus-2 {
+            bottom: -70px;
+            right: -25px;
+            width: 280px;
+            height: 420px;
+            background:
+                radial-gradient(ellipse at 65% 25%, #6b8e23 0%, transparent 50%),
+                radial-gradient(ellipse at 35% 45%, #556b2f 0%, transparent 45%),
+                radial-gradient(ellipse at 70% 65%, #6b8e23 0%, transparent 55%),
+                radial-gradient(ellipse at 40% 75%, #556b2f 0%, transparent 50%),
+                radial-gradient(ellipse at 55% 55%, #8fbc8f 0%, transparent 60%);
+            border-radius: 50% 40% 60% 50%;
+            transform: rotate(15deg);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 2px;
+            box-shadow: 
+                0 2px 20px rgba(0, 0, 0, 0.06),
+                0 8px 40px rgba(0, 0, 0, 0.04),
+                0 0 0 1px rgba(139, 119, 90, 0.1);
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                #8b775a 0%, 
+                #a8926d 25%, 
+                #c4a97d 50%, 
+                #a8926d 75%, 
+                #8b775a 100%);
+            z-index: 2;
+        }
+
+        .header-section {
+            padding: 2.5rem 2.5rem 0 2.5rem;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            color: #3d3226;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #faf7f2 0%, #f5f0e8 100%);
+            border: 1px solid rgba(139, 119, 90, 0.15);
+            border-radius: 2px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #8b775a;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #a09080;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.25rem;
+        }
+
+        .add-task-form {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            align-items: flex-start;
+        }
+
+        .task-input-wrapper {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+        }
+
+        .add-task-form textarea {
+            width: 100%;
+            padding: 0.9rem 2.8rem 0.9rem 1.2rem;
+            border: 1px solid rgba(139, 119, 90, 0.25);
+            border-radius: 2px;
+            font-size: 0.95rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            resize: none;
+            height: 44px;
+            min-height: 44px;
+            max-height: 44px;
+            transition: all 0.3s ease;
+            line-height: 1.5;
+            overflow-y: hidden;
+            background: #fdfcf9;
+            color: #3d3226;
+        }
+
+        .add-task-form textarea::placeholder {
+            color: #b8a890;
+            font-style: italic;
+        }
+
+        .add-task-form textarea:focus {
+            outline: none;
+            border-color: #8b775a;
+            background: #fff;
+            height: 80px;
+            max-height: 120px;
+            overflow-y: auto;
+            box-shadow: 0 2px 8px rgba(139, 119, 90, 0.08);
+        }
+
+        .add-task-form textarea.has-content {
+            height: 80px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .translate-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background: transparent;
+            border: 1px solid rgba(139, 119, 90, 0.2);
+            border-radius: 2px;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #8b775a;
+            z-index: 2;
+        }
+
+        .translate-btn:hover {
+            background: rgba(139, 119, 90, 0.08);
+            border-color: #8b775a;
+        }
+
+        .translate-btn:active {
+            transform: scale(0.95);
+        }
+
+        .translate-btn.translating {
+            animation: spin 1s linear infinite;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .translation-indicator {
+            font-size: 0.7rem;
+            color: #8b775a;
+            margin-top: 0.25rem;
+            padding-left: 0.25rem;
+            display: none;
+            align-items: center;
+            gap: 0.25rem;
+            font-style: italic;
+        }
+
+        .translation-indicator.show {
+            display: flex;
+        }
+
+        .form-controls {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            flex-shrink: 0;
+        }
+
+        .priority-select {
+            padding: 0.7rem 1rem;
+            border: 1px solid rgba(139, 119, 90, 0.25);
+            border-radius: 2px;
+            font-size: 0.85rem;
+            background: #fdfcf9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 44px;
+            white-space: nowrap;
+            min-width: 130px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #3d3226;
+            letter-spacing: 0.5px;
+        }
+
+        .priority-select:focus {
+            outline: none;
+            border-color: #8b775a;
+            background: #fff;
+        }
+
+        .add-btn {
+            padding: 0.7rem 1.5rem;
+            background: #8b775a;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            height: 44px;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .add-btn:hover {
+            background: #6d5d45;
+            box-shadow: 0 4px 12px rgba(139, 119, 90, 0.2);
+        }
+
+        .char-count {
+            font-size: 0.7rem;
+            color: #b8a890;
+            text-align: right;
+            margin-top: 0.25rem;
+            padding-right: 0.25rem;
+            font-style: italic;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            background: transparent;
+            border: 1px solid rgba(139, 119, 90, 0.2);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #8b775a;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .filter-btn.active {
+            background: #8b775a;
+            color: white;
+            border-color: #8b775a;
+        }
+
+        .filter-btn:hover {
+            border-color: #8b775a;
+            background: rgba(139, 119, 90, 0.05);
+        }
+
+        .filter-btn.active:hover {
+            background: #6d5d45;
+        }
+
+        .task-list-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 2.5rem 2.5rem 2.5rem;
+            min-height: 200px;
+            max-height: calc(90vh - 420px);
+        }
+
+        .task-list-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .task-list-wrapper::-webkit-scrollbar-track {
+            background: transparent;
+            margin: 0.5rem 0;
+        }
+
+        .task-list-wrapper::-webkit-scrollbar-thumb {
+            background: #d4c5ad;
+            border-radius: 3px;
+        }
+
+        .task-list-wrapper::-webkit-scrollbar-thumb:hover {
+            background: #b8a890;
+        }
+
+        .task-list-wrapper {
+            scrollbar-width: thin;
+            scrollbar-color: #d4c5ad transparent;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.5rem;
+            background: #fdfcf9;
+            border: 1px solid rgba(139, 119, 90, 0.12);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            opacity: 1;
+            transform: translateX(0);
+            gap: 0.75rem;
+        }
+
+        .task-item.removing {
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease-out;
+        }
+
+        .task-item:hover {
+            background: #fff;
+            border-color: rgba(139, 119, 90, 0.25);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .task-item.completed {
+            background: #faf7f2;
+            border-color: rgba(139, 119, 90, 0.08);
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #b8a890;
+        }
+
+        .task-item.editing {
+            background: #fffdf7;
+            border-color: rgba(196, 169, 125, 0.3);
+        }
+
+        .priority-badge {
+            padding: 0.2rem 0.7rem;
+            border-radius: 2px;
+            font-size: 0.65rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .priority-high {
+            background: rgba(198, 40, 40, 0.08);
+            color: #8b2500;
+            border: 1px solid rgba(198, 40, 40, 0.2);
+        }
+
+        .priority-medium {
+            background: rgba(230, 81, 0, 0.06);
+            color: #b26500;
+            border: 1px solid rgba(230, 81, 0, 0.2);
+        }
+
+        .priority-low {
+            background: rgba(27, 94, 32, 0.06);
+            color: #2e5a1e;
+            border: 1px solid rgba(27, 94, 32, 0.2);
+        }
+
+        .task-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-text {
+            font-size: 0.95rem;
+            color: #3d3226;
+            line-height: 1.6;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .edit-textarea {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid rgba(196, 169, 125, 0.4);
+            border-radius: 2px;
+            font-size: 0.95rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            resize: vertical;
+            min-height: 38px;
+            max-height: 100px;
+            line-height: 1.6;
+            background: #fffdf7;
+            color: #3d3226;
+        }
+
+        .edit-textarea:focus {
+            outline: none;
+            border-color: #c4a97d;
+        }
+
+        .edit-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .edit-priority-select {
+            padding: 0.35rem 0.6rem;
+            border: 1px solid rgba(196, 169, 125, 0.4);
+            border-radius: 2px;
+            font-size: 0.8rem;
+            background: #fffdf7;
+            cursor: pointer;
+            height: 32px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #3d3226;
+        }
+
+        .edit-hint {
+            font-size: 0.7rem;
+            color: #b8a890;
+            margin-left: auto;
+            font-style: italic;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: nowrap;
+            flex-shrink: 0;
+        }
+
+        .task-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 400;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .edit-btn {
+            background: transparent;
+            color: #6d5d45;
+            border-color: rgba(139, 119, 90, 0.2);
+        }
+        .edit-btn:hover {
+            background: rgba(139, 119, 90, 0.06);
+            border-color: #8b775a;
+        }
+
+        .save-btn {
+            background: #8b775a;
+            color: white;
+            border-color: #8b775a;
+        }
+        .save-btn:hover {
+            background: #6d5d45;
+        }
+
+        .cancel-btn {
+            background: transparent;
+            color: #8b775a;
+            border-color: rgba(139, 119, 90, 0.2);
+        }
+        .cancel-btn:hover {
+            background: rgba(139, 119, 90, 0.06);
+        }
+
+        .complete-btn {
+            background: transparent;
+            color: #5a7d4a;
+            border-color: rgba(90, 125, 74, 0.2);
+        }
+        .complete-btn:hover {
+            background: rgba(90, 125, 74, 0.06);
+            border-color: #5a7d4a;
+        }
+
+        .undo-btn {
+            background: transparent;
+            color: #b26500;
+            border-color: rgba(178, 101, 0, 0.2);
+        }
+        .undo-btn:hover {
+            background: rgba(178, 101, 0, 0.06);
+            border-color: #b26500;
+        }
+
+        .delete-btn {
+            background: transparent;
+            color: #8b5555;
+            border-color: rgba(139, 85, 85, 0.2);
+        }
+        .delete-btn:hover {
+            background: rgba(139, 85, 85, 0.06);
+            border-color: #8b5555;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #b8a890;
+        }
+
+        .empty-state div {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3d3226;
+            color: #f5f0e8;
+            padding: 1rem 1.5rem;
+            border-radius: 2px;
+            font-size: 0.85rem;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            pointer-events: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.error {
+            background: #8b5555;
+            color: #faf7f2;
+        }
+
+        .toast.success {
+            background: #5a7d4a;
+            color: #faf7f2;
+        }
+
+        /* Footer acknowledgment */
+        .footer-acknowledgment {
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.65rem;
+            color: #b8a890;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(139, 119, 90, 0.1);
+            flex-shrink: 0;
+            background: rgba(250, 247, 242, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0.5rem;
+            }
+            
+            .container {
+                max-height: 95vh;
+            }
+            
+            .header-section {
+                padding: 1.5rem 1.5rem 0 1.5rem;
+            }
+            
+            .task-list-wrapper {
+                padding: 0 1.5rem 1.5rem 1.5rem;
+                max-height: calc(95vh - 440px);
+            }
+            
+            .watermark-main {
+                font-size: 4rem;
+                letter-spacing: 8px;
+            }
+            
+            .watermark-secondary {
+                font-size: 1.5rem;
+                letter-spacing: 10px;
+            }
+            
+            .watermark-icon {
+                font-size: 3rem;
+            }
+            
+            .add-task-form {
+                flex-direction: column;
+            }
+            
+            .form-controls {
+                width: 100%;
+            }
+            
+            .priority-select {
+                flex: 1;
+                min-width: 0;
+            }
+            
+            .task-item {
+                flex-wrap: wrap;
+            }
+            
+            .task-actions {
+                width: 100%;
+                justify-content: flex-end;
+                margin-top: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Koala Living watermark logo -->
+    <div class="koala-watermark watermark-main">KOALA</div>
+    <div class="koala-watermark watermark-secondary">LIVING</div>
+    <div class="koala-watermark watermark-icon">◉</div>
+
+    <!-- Koala silhouette shapes -->
+    <div class="bg-koala-shape koala-shape-1"></div>
+    <div class="bg-koala-shape koala-shape-2"></div>
+
+    <!-- Eucalyptus branches -->
+    <div class="eucalyptus-branch eucalyptus-1"></div>
+    <div class="eucalyptus-branch eucalyptus-2"></div>
+
+    <div class="container">
+        <div class="header-section">
+            <h1>Task Organiser</h1>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="pendingTasks">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="completedTasks">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+
+            <div class="add-task-form">
+                <div class="task-input-wrapper">
+                    <textarea 
+                        id="taskInput" 
+                        placeholder="Write your task in Spanish or English..."
+                        maxlength="200"
+                        rows="1"></textarea>
+                    <button class="translate-btn" id="translateBtn" onclick="translateText()" title="Translate Spanish to English">
+                        🌐
+                    </button>
+                    <div class="translation-indicator" id="translationIndicator">
+                        <span>◌</span> Translating...
+                    </div>
+                    <div class="char-count">
+                        <span id="charCount">0</span>/200
+                    </div>
+                </div>
+                <div class="form-controls">
+                    <select id="prioritySelect" class="priority-select">
+                        <option value="high">High Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+                    <button class="add-btn" onclick="addTask()">Add Task</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterTasks('all')">All</button>
+                <button class="filter-btn" onclick="filterTasks('pending')">Pending</button>
+                <button class="filter-btn" onclick="filterTasks('completed')">Done</button>
+                <button class="filter-btn" onclick="filterTasks('high')">High</button>
+                <button class="filter-btn" onclick="filterTasks('medium')">Medium</button>
+                <button class="filter-btn" onclick="filterTasks('low')">Low</button>
+            </div>
+        </div>
+
+        <div class="task-list-wrapper" id="taskListWrapper">
+            <ul class="task-list" id="taskList">
+                <li class="empty-state">
+                    <div>—</div>
+                    <p>Your task list is empty, mate</p>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-acknowledgment">
+            Koala Living acknowledges the Traditional Owners of Country throughout Australia
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let tasks = [];
+        let currentFilter = 'all';
+        let taskIdCounter = 0;
+        let editingTaskId = null;
+        let isTranslating = false;
+
+        function loadTasks() {
+            const savedTasks = localStorage.getItem('tasks');
+            if (savedTasks) {
+                tasks = JSON.parse(savedTasks);
+                taskIdCounter = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 0;
+            }
+        }
+
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        function showToast(message, type = '') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        async function translateText() {
+            const taskInput = document.getElementById('taskInput');
+            const translateBtn = document.getElementById('translateBtn');
+            const translationIndicator = document.getElementById('translationIndicator');
+            const text = taskInput.value.trim();
+
+            if (!text) {
+                showToast('Strewth! Please write something to translate', 'error');
+                return;
+            }
+
+            if (isTranslating) return;
+
+            isTranslating = true;
+            translateBtn.classList.add('translating');
+            translationIndicator.classList.add('show');
+            
+            try {
+                const response = await fetch(
+                    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=es|en`
+                );
+                
+                if (!response.ok) {
+                    throw new Error('Translation failed');
+                }
+
+                const data = await response.json();
+                
+                if (data.responseStatus === 200 || data.responseStatus === 403) {
+                    const translatedText = data.responseData.translatedText;
+                    
+                    if (translatedText.toLowerCase() !== text.toLowerCase()) {
+                        taskInput.value = translatedText;
+                        updateCharCount();
+                        taskInput.focus();
+                        taskInput.style.height = 'auto';
+                        taskInput.style.height = Math.min(taskInput.scrollHeight, 120) + 'px';
+                        showToast('Beauty! Translated to English', 'success');
+                    } else {
+                        showToast('Fair dinkum, text appears to be already in English', 'error');
+                    }
+                } else {
+                    throw new Error('Translation error');
+                }
+            } catch (error) {
+                console.error('Translation error:', error);
+                showToast('Crikey! Translation failed. Give it another go.', 'error');
+            } finally {
+                isTranslating = false;
+                translateBtn.classList.remove('translating');
+                translationIndicator.classList.remove('show');
+            }
+        }
+
+        function updateCharCount() {
+            const taskInput = document.getElementById('taskInput');
+            const charCount = document.getElementById('charCount');
+            const currentLength = taskInput.value.length;
+            charCount.textContent = currentLength;
+            
+            if (currentLength > 180) {
+                charCount.style.color = '#8b5555';
+            } else if (currentLength > 150) {
+                charCount.style.color = '#b26500';
+            } else {
+                charCount.style.color = '#b8a890';
+            }
+
+            if (currentLength > 0 || taskInput === document.activeElement) {
+                taskInput.classList.add('has-content');
+            } else {
+                taskInput.classList.remove('has-content');
+            }
+        }
+
+        function addTask() {
+            const taskInput = document.getElementById('taskInput');
+            const prioritySelect = document.getElementById('prioritySelect');
+            const taskText = taskInput.value.trim();
+
+            if (taskText === '') {
+                alert('Strewth! You forgot to write a task, mate!');
+                taskInput.focus();
+                return;
+            }
+
+            const task = {
+                id: taskIdCounter++,
+                text: taskText,
+                priority: prioritySelect.value,
+                completed: false,
+                active: true,
+                createdAt: new Date().toISOString()
+            };
+
+            tasks.unshift(task);
+            saveTasks();
+            
+            taskInput.value = '';
+            taskInput.classList.remove('has-content');
+            updateCharCount();
+            taskInput.focus();
+            taskInput.style.height = '44px';
+            
+            updateTaskList();
+            
+            const wrapper = document.getElementById('taskListWrapper');
+            wrapper.scrollTo({ top: 0, behaviour: 'smooth' });
+        }
+
+        function startEdit(taskId) {
+            editingTaskId = taskId;
+            updateTaskList();
+            
+            setTimeout(() => {
+                const editTextarea = document.getElementById(`edit-textarea-${taskId}`);
+                if (editTextarea) {
+                    editTextarea.focus();
+                    editTextarea.select();
+                    editTextarea.style.height = 'auto';
+                    editTextarea.style.height = editTextarea.scrollHeight + 'px';
+                }
+            }, 100);
+        }
+
+        function cancelEdit() {
+            editingTaskId = null;
+            updateTaskList();
+        }
+
+        function saveEdit(taskId) {
+            const editTextarea = document.getElementById(`edit-textarea-${taskId}`);
+            const editPriority = document.getElementById(`edit-priority-${taskId}`);
+            
+            if (!editTextarea || !editPriority) return;
+            
+            const newText = editTextarea.value.trim();
+            
+            if (newText === '') {
+                alert('No worries, but you need to write something!');
+                editTextarea.focus();
+                return;
+            }
+
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.text = newText;
+                task.priority = editPriority.value;
+                saveTasks();
+            }
+            
+            editingTaskId = null;
+            updateTaskList();
+        }
+
+        function handleEditKeypress(event, taskId) {
+            if (event.key === 'Enter' && event.ctrlKey) {
+                event.preventDefault();
+                saveEdit(taskId);
+            } else if (event.key === 'Escape') {
+                cancelEdit();
+            }
+        }
+
+        function toggleComplete(taskId) {
+            if (editingTaskId === taskId) return;
+            
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                saveTasks();
+                updateTaskList();
+            }
+        }
+
+        function deleteTask(taskId) {
+            if (editingTaskId === taskId) {
+                editingTaskId = null;
+            }
+            
+            const taskElement = document.querySelector(`[data-task-id="${taskId}"]`);
+            if (taskElement) {
+                taskElement.classList.add('removing');
+                setTimeout(() => {
+                    tasks = tasks.filter(t => t.id !== taskId);
+                    saveTasks();
+                    updateTaskList();
+                }, 250);
+            } else {
+                tasks = tasks.filter(t => t.id !== taskId);
+                saveTasks();
+                updateTaskList();
+            }
+        }
+
+        function filterTasks(filter) {
+            currentFilter = filter;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            updateTaskList();
+        }
+
+        function getFilteredTasks() {
+            let filteredTasks = tasks.filter(t => t.active);
+
+            switch (currentFilter) {
+                case 'pending':
+                    filteredTasks = filteredTasks.filter(t => !t.completed);
+                    break;
+                case 'completed':
+                    filteredTasks = filteredTasks.filter(t => t.completed);
+                    break;
+                case 'high':
+                    filteredTasks = filteredTasks.filter(t => t.priority === 'high');
+                    break;
+                case 'medium':
+                    filteredTasks = filteredTasks.filter(t => t.priority === 'medium');
+                    break;
+                case 'low':
+                    filteredTasks = filteredTasks.filter(t => t.priority === 'low');
+                    break;
+            }
+
+            filteredTasks.sort((a, b) => {
+                const priorityOrder = { high: 0, medium: 1, low: 2 };
+                if (priorityOrder[a.priority] !== priorityOrder[b.priority]) {
+                    return priorityOrder[a.priority] - priorityOrder[b.priority];
+                }
+                return new Date(b.createdAt) - new Date(a.createdAt);
+            });
+
+            return filteredTasks;
+        }
+
+        function updateTaskList() {
+            const taskList = document.getElementById('taskList');
+            const filteredTasks = getFilteredTasks();
+            
+            const activeTasks = tasks.filter(t => t.active);
+            document.getElementById('totalTasks').textContent = activeTasks.length;
+            document.getElementById('pendingTasks').textContent = activeTasks.filter(t => !t.completed).length;
+            document.getElementById('completedTasks').textContent = activeTasks.filter(t => t.completed).length;
+
+            if (filteredTasks.length === 0) {
+                taskList.innerHTML = `
+                    <li class="empty-state">
+                        <div>—</div>
+                        <p>${currentFilter !== 'all' ? 'No tasks match the selected filter' : 'Your task list is empty, mate'}</p>
+                    </li>
+                `;
+                return;
+            }
+
+            taskList.innerHTML = filteredTasks.map(task => {
+                const isEditing = editingTaskId === task.id;
+                
+                if (isEditing) {
+                    return `
+                    <li class="task-item editing" data-task-id="${task.id}">
+                        <div class="task-content">
+                            <textarea 
+                                id="edit-textarea-${task.id}" 
+                                class="edit-textarea" 
+                                maxlength="200"
+                                onkeydown="handleEditKeypress(event, ${task.id})"
+                                rows="2">${task.text.replace(/"/g, '&quot;')}</textarea>
+                            <div class="edit-controls">
+                                <select id="edit-priority-${task.id}" class="edit-priority-select">
+                                    <option value="high" ${task.priority === 'high' ? 'selected' : ''}>High</option>
+                                    <option value="medium" ${task.priority === 'medium' ? 'selected' : ''}>Medium</option>
+                                    <option value="low" ${task.priority === 'low' ? 'selected' : ''}>Low</option>
+                                </select>
+                                <span class="edit-hint">Ctrl+Enter to save</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="task-btn save-btn" onclick="saveEdit(${task.id})">Save</button>
+                            <button class="task-btn cancel-btn" onclick="cancelEdit()">Cancel</button>
+                        </div>
+                    </li>`;
+                }
+                
+                return `
+                <li class="task-item ${task.completed ? 'completed' : ''}" data-task-id="${task.id}">
+                    <span class="priority-badge priority-${task.priority}">
+                        ${task.priority.toUpperCase()}
+                    </span>
+                    <div class="task-content">
+                        <span class="task-text">${task.text.replace(/\n/g, '<br>')}</span>
+                    </div>
+                    <div class="task-actions">
+                        <button class="task-btn edit-btn" onclick="startEdit(${task.id})">Edit</button>
+                        <button class="task-btn ${task.completed ? 'undo-btn' : 'complete-btn'}" 
+                                onclick="toggleComplete(${task.id})">
+                            ${task.completed ? 'Undo' : 'Done'}
+                        </button>
+                        <button class="task-btn delete-btn" onclick="deleteTask(${task.id})">Delete</button>
+                    </div>
+                </li>`;
+            }).join('');
+        }
+
+        const taskInput = document.getElementById('taskInput');
+        
+        taskInput.addEventListener('input', function() {
+            updateCharCount();
+            this.style.height = 'auto';
+            if (this.value.length > 0 || this === document.activeElement) {
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            } else {
+                this.style.height = '44px';
+            }
+        });
+
+        taskInput.addEventListener('focus', function() {
+            if (this.value.length > 0) {
+                this.classList.add('has-content');
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            }
+        });
+
+        taskInput.addEventListener('blur', function() {
+            if (this.value.length === 0) {
+                this.classList.remove('has-content');
+                this.style.height = '44px';
+            }
+        });
+
+        taskInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                addTask();
+            }
+        });
+
+        // Initialize
+        loadTasks();
+        updateTaskList();
+        updateCharCount();
+    </script>
+</body>
+</html>
